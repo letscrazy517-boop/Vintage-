@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VINTAGE — Problem-Solving Products</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Inter,sans-serif;
+  background:#F4F8FC;
+  color:#1A1A2E;
+  overflow-x:hidden;
+}
+
+:root{
+  --blue:#5BAADC;
+  --dark:#2A7AB0;
+  --brown:#6B3F2A;
+  --bl:#C49A7A;
+  --cream:#FDF6EC;
+  --bg:#F4F8FC;
+  --mid:#4A5568;
+  --light:#94A3B8;
+  --gold:#F59E0B;
+  --red:#EF4444;
+  --green:#10B981;
+  --border:#E2EBF4;
+  --white:#fff;
+}
+
+::-webkit-scrollbar{
+  width:5px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:var(--blue);
+  border-radius:3px;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(16px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes pulse{
+  0%,100%{opacity:1}
+  50%{opacity:.4}
+}
+
+@keyframes slideR{
+  from{
+    transform:translateX(100%);
+    opacity:0;
+  }
+  to{
+    transform:translateX(0);
+    opacity:1;
+  }
+}
+
+/* ANNOUNCEMENT */
+
+#ann{
+  background:linear-gradient(
+    90deg,
+    var(--blue),
+    var(--dark),
+    var(--blue)
+  );
+  background-size:200%;
+  color:#fff;
+  text-align:center;
+  padding:10px 56px;
+  font-size:13px;
+  font-weight:500;
+}
+
+#ann button{
+  position:absolute;
+  right:16px;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(255,255,255,.2);
+  border:none;
+  color:#fff;
+  cursor:pointer;
+  width:26px;
+  height:26px;
+  border-radius:6px;
+}
+
+/* NAV */
+
+nav{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  min-height:66px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 36px;
+  position:sticky;
+  top:0;
+  z-index:500;
+  box-shadow:0 2px 20px rgba(91,170,220,.1);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  cursor:pointer;
+  text-decoration:none;
+}
+
+.logo-icon{
+  width:40px;
+  height:40px;
+  background:linear-gradient(
+    135deg,
+    var(--blue),
+    var(--dark)
+  );
+  border-radius:11px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:20px;
+}
+
+.logo-name{
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  font-weight:800;
+  color:#1A1A2E;
+  letter-spacing:3px;
+}
+
+.nav-links{
+  display:flex;
+  gap:30px;
+  align-items:center;
+}
+
+.nl{
+  font-size:13px;
+  font-weight:500;
+  color:var(--mid);
+  cursor:pointer;
+  padding-bottom:4px;
+  border-bottom:2.5px solid transparent;
+}
+
+.nl:hover,
+.nl.act{
+  color:var(--blue);
+  border-bottom-color:var(--blue);
+}
+
+.nav-right{
+  display:flex;
+  gap:6px;
+  align-items:center;
+}
+
+.ni{
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-size:18px;
+  color:var(--mid);
+  width:38px;
+  height:38px;
+  border-radius:10px;
+}
+
+/* HERO */
+
+.hero{
+  background:linear-gradient(
+    135deg,
+    var(--cream) 0%,
+    #EAF5FF 50%,
+    #fff 100%
+  );
+  padding:88px 36px 72px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-inner{
+  position:relative;
+  z-index:1;
+  max-width:720px;
+  margin:auto;
+}
+
+.hero-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  background:#fff;
+  border:2px solid rgba(91,170,220,.35);
+  border-radius:50px;
+  padding:7px 20px;
+  margin-bottom:28px;
+}
+
+.pdot{
+  width:9px;
+  height:9px;
+  background:var(--green);
+  border-radius:50%;
+  animation:pulse 2s infinite;
+}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:56px;
+  font-weight:800;
+  line-height:1.1;
+  color:#1A1A2E;
+  margin-bottom:20px;
+}
+
+.hero h1 em{
+  color:var(--blue);
+  font-style:normal;
+}
+
+.hero p{
+  font-size:17px;
+  color:var(--mid);
+  line-height:1.75;
+  margin-bottom:36px;
+}
+
+.hero-btns{
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn-pri,
+.btn-sec{
+  padding:15px 32px;
+  border-radius:50px;
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+  font-family:Inter,sans-serif;
+}
+
+.btn-pri{
+  background:linear-gradient(
+    135deg,
+    var(--blue),
+    var(--dark)
+  );
+  border:none;
+  color:#fff;
+  box-shadow:0 8px 28px rgba(91,170,220,.48);
+}
+
+.btn-sec{
+  background:#fff;
+  border:2px solid var(--border);
+  color:#1A1A2E;
+}
+
+.trust{
+  display:flex;
+  gap:32px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:36px;
+}
+
+.trust span{
+  font-size:13px;
+  color:var(--mid);
+  font-weight:500;
+}
+
+/* CATEGORY */
+
+.ctabs{
+  background:#fff;
+  padding:0 24px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  overflow-x:auto;
+}
+
+.ctab{
+  padding:14px 20px;
+  font-size:13px;
+  font-weight:600;
+  white-space:nowrap;
+  cursor:pointer;
+  border-bottom:3px solid transparent;
+  color:var(--mid);
+}
+
+.ctab:hover,
+.ctab.act{
+  color:var(--blue);
+  border-bottom-color:var(--blue);
+}
+
+/* SECTION */
+
+.sec{
+  padding:64px 36px;
+  max-width:1160px;
+  margin:auto;
+}
+
+.sec-hd{
+  text-align:center;
+  margin-bottom:48px;
+}
+
+.sec-lbl{
+  font-size:11px;
+  font-weight:700;
+  color:var(--blue);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  display:block;
+  margin-bottom:10px;
+}
+
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  color:#1A1A2E;
+  margin-bottom:12px;
+}
+
+.sec-sub{
+  font-size:15px;
+  color:var(--mid);
+  max-width:520px;
+  margin:auto;
+  line-height:1.7;
+}
+
+/* PRODUCTS */
+
+.pgrid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+
+.pcard{
+  background:#fff;
+  border-radius:22px;
+  overflow:hidden;
+  border:1.5px solid var(--border);
+  box-shadow:0 4px 20px rgba(0,0,0,.05);
+  transition:.3s;
+}
+
+.pcard:hover{
+  transform:translateY(-7px);
+  box-shadow:0 24px 56px rgba(91,170,220,.22);
+}
+
+.cimg-wrap{
+  position:relative;
+  overflow:hidden;
+  height:270px;
+  background:linear-gradient(
+    135deg,
+    var(--cream),
+    #EAF5FF
+  );
+}
+
+.cimg-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.cbdg{
+  position:absolute;
+  top:14px;
+  left:14px;
+  border-radius:9px;
+  padding:5px 11px;
+  font-size:10px;
+  font-weight:700;
+  color:#fff;
+  background:var(--dark);
+}
+
+.cdisc{
+  position:absolute;
+  top:14px;
+  right:14px;
+  background:var(--red);
+  color:#fff;
+  border-radius:9px;
+  padding:5px 11px;
+  font-size:10px;
+  font-weight:700;
+}
+
+.cwish{
+  position:absolute;
+  bottom:14px;
+  right:14px;
+  background:#fff;
+  border:none;
+  border-radius:11px;
+  padding:7px 11px;
+  cursor:pointer;
+  font-size:18px;
+}
+
+.cbody{
+  padding:20px;
+}
+
+.ccat{
+  font-size:10px;
+  color:var(--light);
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:5px;
+}
+
+.cname{
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  color:#1A1A2E;
+  margin-bottom:6px;
+}
+
+.ctag{
+  font-size:12.5px;
+  color:var(--mid);
+  line-height:1.6;
+  margin-bottom:11px;
+}
+
+.stars{
+  color:var(--gold);
+  letter-spacing:1px;
+}
+
+.rrow{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin-bottom:13px;
+}
+
+.rrow span{
+  font-size:11.5px;
+  color:var(--light);
+}
+
+.prow{
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  margin-bottom:16px;
+}
+
+.pnow{
+  font-size:26px;
+  font-weight:800;
+  color:var(--dark);
+}
+
+.pold{
+  font-size:13.5px;
+  color:var(--light);
+  text-decoration:line-through;
+}
+
+.cbtns{
+  display:flex;
+  gap:9px;
+}
+
+.bcart,
+.bview{
+  padding:12px;
+  border-radius:13px;
+  cursor:pointer;
+  font-weight:700;
+  font-family:Inter,sans-serif;
+}
+
+.bcart{
+  flex:1;
+  background:linear-gradient(
+    135deg,
+    var(--blue),
+    var(--dark)
+  );
+  border:none;
+  color:#fff;
+}
+
+.bview{
+  background:var(--bg);
+  border:1.5px solid var(--border);
+  color:var(--mid);
+}
+
+/* WHY */
+
+.why{
+  background:linear-gradient(
+    135deg,
+    var(--cream),
+    #f8f4f0,
+    #fff
+  );
+  padding:64px 36px;
+}
+
+.why-inner{
+  max-width:1000px;
+  margin:auto;
+  text-align:center;
+}
+
+.wgrid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+  margin-top:40px;
+}
+
+.wcard{
+  background:#fff;
+  border-radius:18px;
+  padding:26px 20px;
+  border:1px solid var(--border);
+}
+
+.wico{
+  font-size:34px;
+  margin-bottom:14px;
+}
+
+.wtit{
+  font-family:'Playfair Display',serif;
+  font-size:15.5px;
+  color:#1A1A2E;
+  margin-bottom:9px;
+}
+
+.wdsc{
+  font-size:12.5px;
+  color:var(--mid);
+  line-height:1.7;
+}
+
+/* FOOTER */
+
+footer{
+  background:#18202A;
+  color:#fff;
+  padding:50px 36px 25px;
+  text-align:center;
+}
+
+footer h2{
+  font-family:'Playfair Display',serif;
+  letter-spacing:3px;
+  margin-bottom:12px;
+}
+
+footer p{
+  color:#AAB4C0;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.footer-bottom{
+  margin-top:35px;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.1);
+  font-size:12px;
+  color:#87919C;
+}
+
+/* TOAST */
+
+#toast{
+  position:fixed;
+  top:80px;
+  right:24px;
+  background:var(--green);
+  color:#fff;
+  border-radius:14px;
+  padding:11px 22px;
+  font-weight:600;
+  font-size:13px;
+  z-index:9999;
+  display:none;
+}
+
+#toast.show{
+  display:block;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+  .nav-links{
+    display:none;
+  }
+
+  .hero h1{
+    font-size:43px;
+  }
+
+  .pgrid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .wgrid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px){
+
+  nav{
+    padding:0 16px;
+  }
+
+  .logo-name{
+    font-size:19px;
+  }
+
+  .hero{
+    padding:60px 20px;
+  }
+
+  .hero h1{
+    font-size:36px;
+  }
+
+  .hero p{
+    font-size:15px;
+  }
+
+  .sec{
+    padding:45px 18px;
+  }
+
+  .sec-title{
+    font-size:30px;
+  }
+
+  .pgrid{
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+
+  .wgrid{
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+
+  .why{
+    padding:45px 18px;
+  }
+
+  .trust{
+    gap:15px;
+  }
+
+  .ctab{
+    padding:13px 14px;
+  }
+}
+
+@media(max-width:400px){
+
+  .wgrid{
+    grid-template-columns:1fr;
+  }
+
+  .hero h1{
+    font-size:32px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT -->
+
+<div id="ann">
+  ✨ Discover products designed to solve everyday problems
+  <button onclick="this.parentElement.style.display='none'">×</button>
+</div>
+
+<!-- NAV -->
+
+<nav>
+
+<a class="logo" href="#">
+  <div class="logo-icon">✦</div>
+  <div class="logo-name">VINTAGE</div>
+</a>
+
+<div class="nav-links">
+  <div class="nl act" onclick="scrollToSection('products')">Products</div>
+  <div class="nl" onclick="scrollToSection('why')">Why Us</div>
+  <div class="nl" onclick="scrollToSection('contact')">Contact</div>
+</div>
+
+<div class="nav-right">
+  <button class="ni" onclick="showToast('Search coming soon 🔎')">🔍</button>
+  <button class="ni" onclick="showToast('Your wishlist is empty ❤️')">♡</button>
+  <button class="ni" onclick="showToast('Your cart is empty 🛒')">🛒</button>
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-inner">
+
+<div class="hero-pill">
+  <span class="pdot"></span>
+  Curated problem-solving products
+</div>
+
+<h1>
+  Products That Make
+  <em>Life Better.</em>
+</h1>
+
+<p>
+  Discover carefully selected products that solve real everyday problems,
+  improve your routine, and make life a little easier.
+</p>
+
+<div class="hero-btns">
+
+<button
+  class="btn-pri"
+  onclick="scrollToSection('products')">
+  Explore Products →
+</button>
+
+<button
+  class="btn-sec"
+  onclick="scrollToSection('why')">
+  Why VINTAGE?
+</button>
+
+</div>
+
+<div class="trust">
+  <span>✓ Quality Checked</span>
+  <span>✓ Secure Shopping</span>
+  <span>✓ Fast Delivery</span>
+</div>
+
+</div>
+</section>
+
+<!-- CATEGORIES -->
+
+<div class="ctabs">
+
+<div class="ctab act">✨ All Products</div>
+<div class="ctab">🏠 Home</div>
+<div class="ctab">💻 Tech</div>
+<div class="ctab">🧴 Lifestyle</div>
+<div class="ctab">🚗 Auto</div>
+<div class="ctab">🎒 Travel</div>
+
+</div>
+
+<!-- PRODUCTS -->
+
+<section class="sec" id="products">
+
+<div class="sec-hd">
+
+<span class="sec-lbl">Our Collection</span>
+
+<h2 class="sec-title">
+  Solve It. Simplify It.
+</h2>
+
+<p class="sec-sub">
+  Useful products selected for practical problems,
+  everyday convenience, and better living.
+</p>
+
+</div>
+
+<div class="pgrid">
+
+<!-- PRODUCT 1 -->
+
+<div class="pcard">
+
+<div class="cimg-wrap">
+
+<img
+src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80"
+alt="Smart Home Product">
+
+<span class="cbdg">BEST SELLER</span>
+<span class="cdisc">20% OFF</span>
+
+<button
+class="cwish"
+onclick="showToast('Added to wishlist ❤️')">
+♡
+</button>
+
+</div>
+
+<div class="cbody">
+
+<div class="ccat">HOME</div>
+
+<h3 class="cname">
+  Smart Home Organizer
+</h3>
+
+<p class="ctag">
+  Keep your everyday essentials organized and easy to find.
+</p>
+
+<div class="rrow">
+  <span class="stars">★★★★★</span>
+  <span>4.8 (126 reviews)</span>
+</div>
+
+<div class="prow">
+  <span class="pnow">₹799</span>
+  <span class="pold">₹999</span>
+</div>
+
+<div class="cbtns">
+
+<button
+class="bcart"
+onclick="addCart('Smart Home Organizer')">
+Add to Cart
+</button>
+
+<button
+class="bview"
+onclick="showToast('Product details coming soon')">
+View
+</button>
+
+</div>
+
+</div>
+</div>
+
+<!-- PRODUCT 2 -->
+
+<div class="pcard">
+
+<div class="cimg-wrap">
+
+<img
+src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
+alt="Laptop Stand">
+
+<span class="cbdg">POPULAR</span>
+
+<button
+class="cwish"
+onclick="showToast('Added to wishlist ❤️')">
+♡
+</button>
+
+</div>
+
+<div class="cbody">
+
+<div class="ccat">TECH</div>
+
+<h3 class="cname">
+  Adjustable Laptop Stand
+</h3>
+
+<p class="ctag">
+  Improve your desk setup with a simple ergonomic solution.
+</p>
+
+<div class="rrow">
+  <span class="stars">★★★★★</span>
+  <span>4.9 (89 reviews)</span>
+</div>
+
+<div class="prow">
+  <span class="pnow">₹1,299</span>
+  <span class="pold">₹1,599</span>
+</div>
+
+<div class="cbtns">
+
+<button
+class="bcart"
+onclick="addCart('Adjustable Laptop Stand')">
+Add to Cart
+</button>
+
+<button
+class="bview"
+onclick="showToast('Product details coming soon')">
+View
+</button>
+
+</div>
+
+</div>
+</div>
+
+<!-- PRODUCT 3 -->
+
+<div class="pcard">
+
+<div class="cimg-wrap">
+
+<img
+src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"
+alt="Smart Watch">
+
+<span class="cbdg">NEW</span>
+<span class="cdisc">15% OFF</span>
+
+<button
+class="cwish"
+onclick="showToast('Added to wishlist ❤️')">
+♡
+</button>
+
+</div>
+
+<div class="cbody">
+
+<div class="ccat">LIFESTYLE</div>
+
+<h3 class="cname">
+  Everyday Smart Watch
+</h3>
+
+<p class="ctag">
+  Stay connected and keep your daily essentials within reach.
+</p>
+
+<div class="rrow">
+  <span class="stars">★★★★★</span>
+  <span>4.7 (74 reviews)</span>
+</div>
+
+<div class="prow">
+  <span class="pnow">₹2,499</span>
+  <span class="pold">₹2,999</span>
+</div>
+
+<div class="cbtns">
+
+<button
+class="bcart"
+onclick="addCart('Everyday Smart Watch')">
+Add to Cart
+</button>
+
+<button
+class="bview"
+onclick="showToast('Product details coming soon')">
+View
+</button>
+
+</div>
+
+</div>
+</div>
+
+<!-- PRODUCT 4 -->
+
+<div class="pcard">
+
+<div class="cimg-wrap">
+
+<img
+src="https://images.unsplash.com/photo-1600705722908-bab3e94c8c4f?auto=format&fit=crop&w=900&q=80"
+alt="Storage Product">
+
+<span class="cbdg">USEFUL</span>
+
+<button
+class="cwish"
+onclick="showToast('Added to wishlist ❤️')">
+♡
+</button>
+
+</div>
+
+<div class="cbody">
+
+<div class="ccat">HOME</div>
+
+<h3 class="cname">
+  Compact Storage Box
+</h3>
+
+<p class="ctag">
+  Save space and keep small everyday items neatly organized.
+</p>
+
+<div class="rrow">
+  <span class="stars">★★★★★</span>
+  <span>4.6 (52 reviews)</span>
+</div>
+
+<div class="prow">
+  <span class="pnow">₹549</span>
+  <span class="pold">₹699</span>
+</div>
+
+<div class="cbtns">
+
+<button
+class="bcart"
+onclick="addCart('Compact Storage Box')">
+Add to Cart
+</button>
+
+<button
+class="bview"
+onclick="showToast('Product details coming soon')">
+View
+</button>
+
+</div>
+
+</div>
+</div>
+
+<!-- PRODUCT 5 -->
+
+<div class="pcard">
+
+<div class="cimg-wrap">
+
+<img
+src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=80"
+alt="Desk Accessory">
+
+<span class="cbdg">TRENDING</span>
+
+<button
+class="cwish"
+onclick="showToast('Added to wishlist ❤️')">
+♡
+</button>
+
+</div>
+
+<div class="cbody">
+
+<div class="ccat">WORKSPACE</div>
+
+<h3 class="cname">
+  Premium Desk Accessory
+</h3>
+
+<p class="ctag">
+  Give your workspace a cleaner and more productive setup.
+</p>
+
+<div class="rrow">
+  <span class="stars">★★★★★</span>
+  <span>4.8 (61 reviews)</span>
+</div>
+
+<div class="prow">
+  <span class="pnow">₹899</span>
+  <span class="pold">₹1,099</span>
+</div>
+
+<div class="cbtns">
+
+<button
+class="bcart"
+onclick="addCart('Premium Desk Accessory')">
+Add to Cart
+</button>
+
+<button
+class="bview"
+onclick="showToast('Product details coming soon')">
+View
+</button>
+
+</div>
+
+</div>
+</div>
+
+<!-- PRODUCT 6 -->
+
+<div class="pcard">
+
+<div class="cimg-wrap">
+
+<img
+src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+alt="Travel Product">
+
+<span class="cbdg">TOP RATED</span>
+<span class="cdisc">10% OFF</span>
+
+<button
+class="cwish"
+onclick="showToast('Added to wishlist ❤️')">
+♡
+</button>
+
+</div>
+
+<div class="cbody">
+
+<div class="ccat">TRAVEL</div>
+
+<h3 class="cname">
+  Everyday Travel Essential
+</h3>
+
+<p class="ctag">
+  A practical companion designed for your everyday journeys.
+</p>
+
+<div class="rrow">
+  <span class="stars">★★★★★</span>
+  <span>4.9 (103 reviews)</span>
+</div>
+
+<div class="prow">
+  <span class="pnow">₹1,099</span>
+  <span class="pold">₹1,299</span>
+</div>
+
+<div class="cbtns">
+
+<button
+class="bcart"
+onclick="addCart('Everyday Travel Essential')">
+Add to Cart
+</button>
+
+<button
+class="bview"
+onclick="showToast('Product details coming soon')">
+View
+</button>
+
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- WHY US -->
+
+<section class="why" id="why">
+
+<div class="why-inner">
+
+<span class="sec-lbl">Why VINTAGE</span>
+
+<h2 class="sec-title">
+  We Focus On Problems,
+  Not Just Products.
+</h2>
+
+<div class="wgrid">
+
+<div class="wcard">
+  <div class="wico">🔎</div>
+  <h3 class="wtit">Carefully Selected</h3>
+  <p class="wdsc">
+    Products are selected because they provide practical value.
+  </p>
+</div>
+
+<div class="wcard">
+  <div class="wico">✓</div>
+  <h3 class="wtit">Quality Focused</h3>
+  <p class="wdsc">
+    We prioritize useful products with reliable everyday performance.
+  </p>
+</div>
+
+<div class="wcard">
+  <div class="wico">🚚</div>
+  <h3 class="wtit">Fast Delivery</h3>
+  <p class="wdsc">
+    Get useful products delivered directly to your doorstep.
+  </p>
+</div>
+
+<div class="wcard">
+  <div class="wico">💬</div>
+  <h3 class="wtit">Customer First</h3>
+  <p class="wdsc">
+    We want your shopping experience to stay simple and convenient.
+  </p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+<h2>VINTAGE</h2>
+
+<p>
+  Problem-solving products for modern everyday life.
+</p>
+
+<div class="footer-bottom">
+  © 2026 VINTAGE. All rights reserved.
+</div>
+
+</footer>
+
+<!-- TOAST -->
+
+<div id="toast"></div>
+
+<script>
+
+function showToast(message){
+
+  const toast=document.getElementById("toast");
+
+  toast.textContent=message;
+  toast.classList.add("show");
+
+  setTimeout(function(){
+    toast.classList.remove("show");
+  },2200);
+
+}
+
+function addCart(product){
+
+  showToast(product+" added to cart 🛒");
+
+}
+
+function scrollToSection(id){
+
+  const section=document.getElementById(id);
+
+  if(section){
+    section.scrollIntoView({
+      behavior:"smooth"
+    });
+  }
+
+}
+
+document.querySelectorAll(".ctab").forEach(function(tab){
+
+  tab.addEventListener("click",function(){
+
+    document
+      .querySelectorAll(".ctab")
+      .forEach(function(t){
+        t.classList.remove("act");
+      });
+
+    this.classList.add("act");
+
+    showToast(
+      this.textContent.trim()+" selected"
+    );
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
